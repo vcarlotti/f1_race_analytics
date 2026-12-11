@@ -18,7 +18,7 @@
 <div id="error" class="notice" role="alert" hidden><p id="error-text"></p><button id="retry" type="button">Tentar novamente</button></div>
 <main id="race-host" aria-label="Análises do GP selecionado" aria-busy="true"></main>
 <noscript><div class="notice">Ative JavaScript para usar os gráficos interativos. Você também pode abrir cada corrida: <a href="races/las-vegas-2026.html">Las Vegas 2026</a> · <a href="races/yas-marina-2026.html">Yas Marina 2026</a>.</div></noscript>
-<script id="race-manifest" type="application/json">{"version":1,"default":"las-vegas-2026","races":[{"id":"las-vegas-2026","label":"Las Vegas 2026","race_id":"2026_las_vegas_race","session_key":11420,"drivers":22,"laps":50,"lap_records":989,"telemetry_curves":984,"snapshot_sha256":"45efa01e02d9288f30840a5c5493ceea7a691ac4b56f705c4e13070c1a42e72a","path":"races/las-vegas-2026.html"},{"id":"yas-marina-2026","label":"Yas Marina 2026","race_id":"2026_yas_marina_race","session_key":11436,"drivers":22,"laps":58,"lap_records":1157,"telemetry_curves":1154,"snapshot_sha256":"db5cef7a1df90924082ae14c50c2fdaf2404fafeba221155a5a82879174a2236","path":"races/yas-marina-2026.html"}]}</script>
+<script id="race-manifest" type="application/json">{"version":1,"default":"las-vegas-2026","races":[{"id":"las-vegas-2026","label":"Las Vegas 2026","race_id":"2026_las_vegas_race","session_key":11420,"drivers":22,"laps":50,"lap_records":989,"telemetry_curves":984,"snapshot_sha256":"45efa01e02d9288f30840a5c5493ceea7a691ac4b56f705c4e13070c1a42e72a","html_sha256":"2eeef61281719051a19217b2e501cabe9c06ab12a713333d17f9e8066a7b60fb","path":"races/las-vegas-2026.html"},{"id":"yas-marina-2026","label":"Yas Marina 2026","race_id":"2026_yas_marina_race","session_key":11436,"drivers":22,"laps":58,"lap_records":1157,"telemetry_curves":1154,"snapshot_sha256":"db5cef7a1df90924082ae14c50c2fdaf2404fafeba221155a5a82879174a2236","html_sha256":"c2e85a9db69930ee8133fe885d2fe8d38980ad5610edb1f83b832b989cc2a643","path":"races/yas-marina-2026.html"}]}</script>
 <script>
 'use strict';
 // Cada GP é um snapshot independente: trocar o documento também encerra suas animações.
@@ -50,7 +50,7 @@ function showRace(id,push=false){
   }catch(e){clearTimeout(loadTimer);fail(`Não foi possível abrir ${race.label}. Tente novamente ou escolha outro GP.`);}
  });
  frame.addEventListener('error',()=>{if(current===generation){clearTimeout(loadTimer);fail(`Falha ao carregar ${race.label}. Tente novamente.`);}});
- frame.src=race.path;host.append(frame);
+ frame.src=race.path+(race.html_sha256?'?v='+race.html_sha256.slice(0,16):'');host.append(frame);
  loadTimer=setTimeout(()=>{if(current===generation)fail('O carregamento demorou mais que o esperado. Confira a conexão e tente novamente.');},60000);
 }
 select.disabled=false;
