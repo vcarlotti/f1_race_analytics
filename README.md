@@ -6,7 +6,7 @@ Painel interativo do laboratório de Fórmula 1 no Oracle AI Data Platform, publ
 
 ## Escolher o GP
 
-Use **Circuito · temporada** no topo. Cada corrida carrega seu próprio snapshot, com os 22 pilotos, suas voltas e sua classificação. Ao trocar de GP, a reprodução e os filtros voltam ao início; curvas e exportações passam a usar somente a corrida selecionada.
+Use **Circuito · temporada** no topo. Cada corrida carrega seu próprio snapshot, com os 22 pilotos, suas voltas e sua classificação. Ao trocar de GP, a reprodução e os filtros voltam ao início; curvas e exportações passam a usar somente a corrida selecionada. A reprodução para automaticamente na última volta (50 em Vegas, 58 em Yas), preservando o quadro final. Para assistir novamente, clique em Reproduzir; é esse novo clique que reinicia a sequência.
 
 - [Las Vegas 2026](https://vcarlotti.github.io/f1_race_analytics/?gp=las-vegas-2026): 50 voltas, 989 registros de volta e 984 curvas de telemetria.
 - [Yas Marina 2026](https://vcarlotti.github.io/f1_race_analytics/?gp=yas-marina-2026): 58 voltas, 1.157 registros de volta e 1.154 curvas de telemetria.

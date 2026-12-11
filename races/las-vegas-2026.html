@@ -163,7 +163,19 @@ function paceColor(v){if(!valid(v))return'#e3e7ed';const a=[248,249,251],b=v<0?[
 function lapColor(r){return r&&['SC','VSC'].includes(r.phase)?'#f1ce60':paceColor(r?.relative_pace_s);}
 function download(name,value,type){const u=URL.createObjectURL(new Blob([value],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 function setPlaybackText(key,value){$(key+'-play').textContent=value;if(key==='race')$('position-play').textContent=value;}
-function togglePlay(key,render){if(timers[key]){clearInterval(timers[key]);timers[key]=null;setPlaybackText(key,'▶ Reproduzir');return;}setPlaybackText(key,'Ⅱ Pausar');timers[key]=setInterval(()=>{const input=$(key+'-lap');input.value=Number(input.value)>=maxLap?Number(input.min):Number(input.value)+1;render();},key==='race'?Number($('race-delay').value):950);}
+function stopPlayback(key){clearInterval(timers[key]);timers[key]=null;setPlaybackText(key,'▶ Reproduzir');}
+function togglePlay(key,render){
+ if(timers[key]){stopPlayback(key);return;}
+ const input=$(key+'-lap');
+ // Recomeçar exige um novo clique. O avanço automático termina na última volta.
+ if(Number(input.value)>=maxLap){input.value=input.min;render();}
+ setPlaybackText(key,'Ⅱ Pausar');
+ timers[key]=setInterval(()=>{
+  if(Number(input.value)>=maxLap){stopPlayback(key);return;}
+  input.value=Math.min(maxLap,Number(input.value)+1);render();
+  if(Number(input.value)>=maxLap)stopPlayback(key);
+ },key==='race'?Number($('race-delay').value):950);
+}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===state.tab));}));
 $('roster-count').textContent=`${drivers.length} pilotos · ${new Set(drivers.map(d=>d.team)).size} equipes`;
 $('coverage-count').textContent=`${Object.keys(D.traces).length} combinações piloto–volta`;
