@@ -15,7 +15,7 @@ Os números de registros de volta incluem linhas sem tempo ou sem intervalo comp
 
 ## Seis análises
 
-1. Corrida em movimento: heatmap de ritmo relativo e, logo abaixo, trajetórias de posição dos 22 pilotos desde o grid de largada, com bolinhas nas mudanças observadas, paradas e compostos antes/depois. Os dois gráficos compartilham volta, reprodução, destaque de piloto e rolagem horizontal; o heatmap mantém sua ordenação por ritmo, posição ou resultado final.
+1. Corrida em movimento: heatmap de ritmo relativo e, logo abaixo, trajetórias de posição dos 22 pilotos desde o grid de largada, com bolinhas nas mudanças observadas, paradas e compostos antes/depois. Os badges permitem selecionar vários pilotos com cliques simples; clicar novamente remove um piloto, e Mostrar todos limpa a seleção. O hover acrescenta um destaque temporário sem apagar a seleção. Os dois gráficos compartilham volta, reprodução, seleção de pilotos e rolagem horizontal; o heatmap mantém sua ordenação por ritmo, posição ou resultado final.
 2. Melhor volta × corrida: ponto da melhor volta e distribuição dos tempos por piloto.
 3. Ondas de velocidade: seleção de pilotos, reprodução volta a volta e curvas sobrepostas com faixas.
 4. Mapa de frenagens: mesmas seleções em faixas individuais por piloto.

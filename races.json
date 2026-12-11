@@ -12,7 +12,7 @@
       "lap_records": 989,
       "telemetry_curves": 984,
       "snapshot_sha256": "45efa01e02d9288f30840a5c5493ceea7a691ac4b56f705c4e13070c1a42e72a",
-      "html_sha256": "d14ee51d2d7cfa94701bceb975b84e3533c958b8ae268ccdad18866b478a373d",
+      "html_sha256": "6afba5fff1cc5ccfe67a3bddc57c1f4821c0a5f942ee6b6c2b065a2beb09d346",
       "path": "races/las-vegas-2026.html"
     },
     {
@@ -25,7 +25,7 @@
       "lap_records": 1157,
       "telemetry_curves": 1154,
       "snapshot_sha256": "db5cef7a1df90924082ae14c50c2fdaf2404fafeba221155a5a82879174a2236",
-      "html_sha256": "413cdbe3df91e9e37db81c840b74479fe53bbd94aeae01a8aa6f29df2216868d",
+      "html_sha256": "3a4ea05b5e3b181fcba16a17b7249b4b63c0ce9fb6c144a7769d12dc61a8f4cd",
       "path": "races/yas-marina-2026.html"
     }
   ]
