@@ -15,12 +15,14 @@ Os números de registros de volta incluem linhas sem tempo ou sem intervalo comp
 
 ## Seis análises
 
-1. Corrida em movimento: heatmap de ritmo relativo e ordenação por ritmo, posição ou resultado final.
+1. Corrida em movimento: heatmap de ritmo relativo e, logo abaixo, trajetórias de posição dos 22 pilotos com bolinhas nas mudanças observadas, paradas e compostos antes/depois. Os dois gráficos compartilham volta, reprodução, destaque de piloto e rolagem horizontal; o heatmap mantém sua ordenação por ritmo, posição ou resultado final.
 2. Melhor volta × corrida: ponto da melhor volta e distribuição dos tempos por piloto.
 3. Ondas de velocidade: seleção de pilotos, reprodução volta a volta e curvas sobrepostas com faixas.
 4. Mapa de frenagens: mesmas seleções em faixas individuais por piloto.
 5. Setores: comparação com referência escolhida, na melhor volta ou na mesma volta de corrida.
 6. Contexto: tempo, composto e idade reportada do pneu; a escala de tempo permanece fixa ao trocar de volta dentro do mesmo GP.
+
+O gráfico de posições tem download SVG próprio. As posições são amostradas no primeiro término de cada volta; as paradas ficam na volta reportada do piloto. As linhas terminam na última atividade cronometrada disponível. Mudanças de posição entre snapshots incluem efeitos das paradas e não são contagem de ultrapassagens.
 
 Os downloads SVG e JSON de quadros pertencem ao GP aberto. A distribuição é normalizada por piloto: espessura significa concentração relativa, e extensão horizontal mostra dispersão. Ausência de tempo não retira um participante do universo.
 
