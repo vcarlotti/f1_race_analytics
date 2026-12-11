@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "default": "las-vegas-2026",
+  "races": [
+    {
+      "id": "las-vegas-2026",
+      "label": "Las Vegas 2026",
+      "race_id": "2026_las_vegas_race",
+      "session_key": 11420,
+      "drivers": 22,
+      "laps": 50,
+      "lap_records": 989,
+      "telemetry_curves": 984,
+      "snapshot_sha256": "45efa01e02d9288f30840a5c5493ceea7a691ac4b56f705c4e13070c1a42e72a",
+      "path": "races/las-vegas-2026.html"
+    },
+    {
+      "id": "yas-marina-2026",
+      "label": "Yas Marina 2026",
+      "race_id": "2026_yas_marina_race",
+      "session_key": 11436,
+      "drivers": 22,
+      "laps": 58,
+      "lap_records": 1157,
+      "telemetry_curves": 1154,
+      "snapshot_sha256": "db5cef7a1df90924082ae14c50c2fdaf2404fafeba221155a5a82879174a2236",
+      "path": "races/yas-marina-2026.html"
+    }
+  ]
+}

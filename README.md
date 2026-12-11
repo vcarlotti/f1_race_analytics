@@ -1,26 +1,42 @@
-# F1 Race Intelligence — Las Vegas 2026
+# F1 Race Intelligence
 
-Painel estático e interativo preparado para GitHub Pages. Esta pasta é o pacote de publicação; ela não depende do projeto de notebooks.
+Painel interativo do laboratório de Fórmula 1 no Oracle AI Data Platform, publicado como site estático no GitHub Pages.
 
-## Abrir o painel
+[Abrir o painel](https://vcarlotti.github.io/f1_race_analytics/)
 
-https://vcarlotti.github.io/f1_race_analytics/
+## Escolher o GP
 
-Publicado pelo GitHub Pages a partir da branch `main`, na raiz do repositório.
+Use **Circuito · temporada** no topo. Cada corrida carrega seu próprio snapshot, com os 22 pilotos, suas voltas e sua classificação. Ao trocar de GP, a reprodução e os filtros voltam ao início; curvas e exportações passam a usar somente a corrida selecionada.
 
-## Conteúdo
+- [Las Vegas 2026](https://vcarlotti.github.io/f1_race_analytics/?gp=las-vegas-2026): 50 voltas, 989 registros de volta e 984 curvas de telemetria.
+- [Yas Marina 2026](https://vcarlotti.github.io/f1_race_analytics/?gp=yas-marina-2026): 58 voltas, 1.157 registros de volta e 1.154 curvas de telemetria.
 
-- Seis análises: corrida em movimento; melhor volta × distribuição; velocidade; frenagens; setores; contexto.
-- 22 pilotos no universo e 984 tempos de volta disponíveis.
-- A distribuição é normalizada por piloto: espessura significa concentração relativa; extensão horizontal mostra dispersão.
-- Snapshot congelado dos dados públicos. Não consulta AIDP, OpenF1 ou Jolpica ao abrir.
-- A nuvem começa na escala aproximada; o seletor permite ver todo o intervalo.
-- `index.html` contém os dados e a apresentação. Não exige instalação nem backend.
+Os números de registros de volta incluem linhas sem tempo ou sem intervalo completo. Uma curva representa uma combinação piloto/volta com amostras recebidas; isso não implica cobertura contínua de todo o traçado. Lacunas continuam visíveis.
+
+## Seis análises
+
+1. Corrida em movimento: heatmap de ritmo relativo e ordenação por ritmo, posição ou resultado final.
+2. Melhor volta × corrida: ponto da melhor volta e distribuição dos tempos por piloto.
+3. Ondas de velocidade: seleção de pilotos, reprodução volta a volta e curvas sobrepostas com faixas.
+4. Mapa de frenagens: mesmas seleções em faixas individuais por piloto.
+5. Setores: comparação com referência escolhida, na melhor volta ou na mesma volta de corrida.
+6. Contexto: tempo, composto e idade reportada do pneu; a escala de tempo permanece fixa ao trocar de volta dentro do mesmo GP.
+
+Os downloads SVG e JSON de quadros pertencem ao GP aberto. A distribuição é normalizada por piloto: espessura significa concentração relativa, e extensão horizontal mostra dispersão. Ausência de tempo não retira um participante do universo.
+
+## Arquivos e atualização
+
+- `index.html`: seletor, links diretos e carregamento de uma corrida por vez.
+- `races.json`: catálogo público das corridas, cobertura e hash dos snapshots de entrada.
+- `races/*.html`: seis painéis e dados de cada GP, em arquivos independentes.
+- `.nojekyll`: publicação estática a partir de `main`, na raiz.
+
+Não há backend, login, bibliotecas externas ou consultas ao AIDP/API durante a navegação. O site mostra os dados exportados; não atualiza automaticamente quando uma tabela muda no AIDP.
+
+Para adicionar um GP, publique e valide suas tabelas no laboratório e exporte um snapshot no mesmo contrato. No projeto original, o gerador `scripts/build_multi_gp_site.py` recebe `--race id-do-gp=caminho/snapshot.json` para cada corrida, renderiza os painéis e atualiza o seletor. O primeiro GP informado é o padrão. Revise os arquivos e teste os controles antes de atualizar este repositório. Configurações de conexão, credenciais e notebooks do laboratório permanecem fora deste repositório público.
 
 ## Fontes e interpretação
 
-Dados: OpenF1 (https://openf1.org/) e Jolpica (https://github.com/jolpica/jolpica-f1).
-Preparação e métricas do laboratório Oracle AIDP, sessão OpenF1 11420.
-As métricas de ritmo comparam os pares definidos no laboratório; posição final não mede ultrapassagens em pista. As ausências permanecem explícitas.
+Dados públicos: [OpenF1](https://openf1.org/) e [Jolpica](https://github.com/jolpica/jolpica-f1). Preparação e métricas no laboratório Oracle AIDP. Sessões OpenF1: Las Vegas `11420`; Yas Marina `11436`. A versão Gold de cada snapshot aparece em **Dados, cobertura e exportação para o vídeo**.
 
-As configurações do AIDP e os notebooks ficam no projeto original. Para atualizar o site, gere uma nova exportação validada e substitua o `index.html`.
+Ritmo relativo compara os pares definidos pelo laboratório. Idade do pneu é reportada no início da volta e não mede desgaste físico. Posição final e mudanças de posição não demonstram ultrapassagens em pista. IDs e números de piloto permanecem no contexto da corrida e do vínculo entre fontes preparado na Silver.
