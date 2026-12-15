@@ -26,6 +26,7 @@ function loadAnalytics(){
  return new Promise(resolve=>{
   const script=document.createElement('script');
   script.dataset.goatcounter='https://vcarlotti.goatcounter.com/count';
+  script.dataset.goatcounterSettings=JSON.stringify({path:'/f1_race_analytics/'});
   script.async=true;
   script.src='https://gc.zgo.at/count.js';
   script.addEventListener('load',()=>resolve(window.goatcounter),{once:true});
