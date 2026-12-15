@@ -33,7 +33,7 @@ Os downloads SVG e JSON de quadros pertencem ao GP aberto. A distribuição é n
 - `races/*.html`: seis painéis e dados de cada GP, em arquivos independentes.
 - `.nojekyll`: publicação estática a partir de `main`, na raiz.
 
-Não há backend, login, bibliotecas externas ou consultas ao AIDP/API durante a navegação. O site mostra os dados exportados; não atualiza automaticamente quando uma tabela muda no AIDP.
+O painel funciona como site estático e usa os dados exportados do AIDP. A página principal usa [GoatCounter](https://www.goatcounter.com/) no GitHub Pages para medir visitas e aberturas de cada GP. Os gráficos usam os snapshots já incorporados aos arquivos da corrida.
 
 Para adicionar um GP, publique e valide suas tabelas no laboratório e exporte um snapshot no mesmo contrato. No projeto original, o gerador `scripts/build_multi_gp_site.py` recebe `--race id-do-gp=caminho/snapshot.json` para cada corrida, renderiza os painéis e atualiza o seletor. O primeiro GP informado é o padrão. Revise os arquivos e teste os controles antes de atualizar este repositório. Configurações de conexão, credenciais e notebooks do laboratório permanecem fora deste repositório público.
 

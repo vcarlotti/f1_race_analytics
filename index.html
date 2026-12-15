@@ -21,6 +21,19 @@
 <script id="race-manifest" type="application/json">{"version":1,"default":"las-vegas-2026","races":[{"id":"las-vegas-2026","label":"Las Vegas 2026","race_id":"2026_las_vegas_race","session_key":11420,"drivers":22,"laps":50,"lap_records":989,"telemetry_curves":984,"snapshot_sha256":"45efa01e02d9288f30840a5c5493ceea7a691ac4b56f705c4e13070c1a42e72a","html_sha256":"6afba5fff1cc5ccfe67a3bddc57c1f4821c0a5f942ee6b6c2b065a2beb09d346","path":"races/las-vegas-2026.html"},{"id":"yas-marina-2026","label":"Yas Marina 2026","race_id":"2026_yas_marina_race","session_key":11436,"drivers":22,"laps":58,"lap_records":1157,"telemetry_curves":1154,"snapshot_sha256":"db5cef7a1df90924082ae14c50c2fdaf2404fafeba221155a5a82879174a2236","html_sha256":"3a4ea05b5e3b181fcba16a17b7249b4b63c0ce9fb6c144a7769d12dc61a8f4cd","path":"races/yas-marina-2026.html"}]}</script>
 <script>
 'use strict';
+function loadAnalytics(){
+ if(location.origin!=='https://vcarlotti.github.io'||!location.pathname.startsWith('/f1_race_analytics/'))return Promise.resolve(null);
+ return new Promise(resolve=>{
+  const script=document.createElement('script');
+  script.dataset.goatcounter='https://vcarlotti.goatcounter.com/count';
+  script.async=true;
+  script.src='https://gc.zgo.at/count.js';
+  script.addEventListener('load',()=>resolve(window.goatcounter),{once:true});
+  script.addEventListener('error',()=>resolve(null),{once:true});
+  document.head.append(script);
+ });
+}
+const analytics=loadAnalytics();
 // Cada GP é um snapshot independente: trocar o documento também encerra suas animações.
 const manifest=JSON.parse(document.getElementById('race-manifest').textContent);
 const races=new Map(manifest.races.map(r=>[r.id,r]));
@@ -45,6 +58,7 @@ function showRace(id,push=false){
    if(!data||data.session_key!==race.session_key||data.drivers.length!==race.drivers||data.max_lap!==race.laps)throw Error('Snapshot incompatível');
    clearTimeout(loadTimer);frame.hidden=false;loading.hidden=true;host.setAttribute('aria-busy','false');
    status.textContent=`${race.label} · ${race.drivers} pilotos · ${race.laps} voltas`;
+   analytics.then(counter=>counter?.count?.({path:`gp-${race.id}`,title:`Abriu ${race.label}`,event:true}));
    const resize=()=>{if(current===generation)frame.style.height=Math.ceil(doc.body.getBoundingClientRect().height+32)+'px';};
    observer=new ResizeObserver(resize);observer.observe(doc.body);resize();
   }catch(e){clearTimeout(loadTimer);fail(`Não foi possível abrir ${race.label}. Tente novamente ou escolha outro GP.`);}
